@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Inference Latency Dashboard</h2>
+<h3>Performance Metrics</h3>
+
+<div class="metrics-container">
+
+    <div class="metric-card">
+        <h4>Total Records</h4>
+        <p>{{ total_records }}</p>
+    </div>
+
+    <div class="metric-card">
+        <h4>Average Latency</h4>
+        <p>{{ average_latency }} ms</p>
+    </div>
+
+    <div class="metric-card">
+        <h4>Median Latency</h4>
+        <p>{{ median_latency }} ms</p>
+    </div>
+
+    <div class="metric-card">
+        <h4>Maximum Latency</h4>
+        <p>{{ maximum_latency }} ms</p>
+    </div>
+
+    <div class="metric-card">
+        <h4>95th Percentile</h4>
+        <p>{{ p95_latency }} ms</p>
+    </div>
+
+    <div class="metric-card">
+        <h4>Latency Spikes</h4>
+        <p>{{ spike_count }}</p>
+    </div>
+
+</div>
+
+<p>Analysis of response latency and inference performance.</p>
+
+<h3>Average Latency by Model</h3>
+<img src="{{ url_for('static', filename='graphs/average_latency_by_model.png') }}"
+     alt="Average latency by model" width="100%">
+
+<h3>Latency Distribution</h3>
+<img src="{{ url_for('static', filename='graphs/latency_distribution.png') }}"
+     alt="Latency distribution" width="100%">
+
+<h3>Latency Spikes Over Time</h3>
+<img src="{{ url_for('static', filename='graphs/latency_spikes_over_time.png') }}"
+     alt="Latency spikes over time" width="100%">
+<hr>
+
+<h2>Data Animations</h2>
+
+<h3>Animation 1: Inference Latency</h3>
+<p>This animation shows how response latency changes across requests.</p>
+
+<img src="{{ url_for('static', filename='graphs/latency_animation.gif') }}"
+     alt="Inference latency animation"
+     width="100%">
+
+<h3>Animation 2: Model Latency Comparison</h3>
+<p>This animation compares the average latency of different AI models.</p>
+
+<img src="{{ url_for('static', filename='graphs/model_comparison_animation.gif') }}"
+     alt="Model comparison animation"
+     width="100%">
+{% endblock %}

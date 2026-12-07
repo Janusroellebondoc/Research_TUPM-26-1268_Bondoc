@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Students{% endblock %}
+
+{% block content %}
+
+<h2>Students</h2>
+
+<form method="POST" action="{{ url_for('add_student') }}">
+    <label>Full Name:</label>
+    <input type="text" name="full_name" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<h3>Student List</h3>
+
+{% for student in students %}
+    <div>
+        <p><strong>{{ student.full_name }}</strong></p>
+        <p>{{ student.email }}</p>
+
+        <form method="POST" action="{{ url_for('delete_student', id=student.id) }}">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+{% else %}
+    <p>No students found.</p>
+{% endfor %}
+
+{% endblock %}
